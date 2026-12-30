@@ -1,0 +1,13 @@
+# Every night by itself. Change the folder below to where you put the program, then:
+#   sudo cp examples/photo-archive.* /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now photo-archive.timer
+[Unit]
+Description=Photo archive from Immich
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/immich-photo-archive/archive_photos.py
+Nice=10
